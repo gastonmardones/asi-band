@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>asi-band — Sala</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ══ LOBBY ══ -->
+<section id="lobby">
+  <h1>🎸 asi-band</h1>
+  <div class="lobby-card">
+    <div class="field">
+      <label for="name-input">Tu nombre</label>
+      <input id="name-input" type="text" placeholder="ej: Gastón" maxlength="24" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="instrument-select">Instrumento</label>
+      <select id="instrument-select"></select>
+    </div>
+    <button class="btn-join" id="join-btn">Unirse a la banda</button>
+  </div>
+</section>
+
+<!-- ══ BAND ROOM ══ -->
+<section id="room">
+
+  <div class="room-header">
+    <h2>🎸 asi-band</h2>
+    <div class="my-controls">
+      <select id="change-instrument"></select>
+      <div class="octave-ctrl" id="octave-ctrl">
+        <button class="oct-btn" id="oct-down">−</button>
+        <span id="oct-display">C4</span>
+        <button class="oct-btn" id="oct-up">+</button>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:0.5rem;">
+      <span class="badge live">Conectado</span>
+      <button class="btn-leave" id="leave-btn">Salir</button>
+    </div>
+  </div>
+
+  <!-- 3-column body -->
+  <div class="room-body">
+
+    <!-- Col 1: Members -->
+    <div class="panel members-panel">
+      <h3>Banda</h3>
+      <div id="member-list"></div>
+    </div>
+
+    <!-- Col 2: Keyboards -->
+    <div class="keyboards-panel">
+      <div id="keyboards-container"></div>
+    </div>
+
+    <!-- Col 3: Chord sheet + Chat -->
+    <div class="side-panel">
+      <div class="panel sheet-side">
+        <h3>📄 Partitura</h3>
+        <div id="sheet-display" class="sheet-display">
+          <span class="muted-text">Sin partitura — el host puede editarla desde /master</span>
+        </div>
+      </div>
+      <div class="panel chat-panel">
+        <h3>Chat</h3>
+        <div id="chat-messages"></div>
+        <div class="chat-input-row">
+          <input id="chat-input" type="text" placeholder="Mensaje…" maxlength="200" autocomplete="off">
+          <button id="chat-send">↵</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/notes.js"></script>
+<script src="/js/client.js"></script>
+</body>
+</html>

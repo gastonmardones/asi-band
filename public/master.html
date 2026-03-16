@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>asi-band — Master Audio</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<div id="master-page">
+
+  <div class="master-header">
+    <h1>🔊 Master Audio</h1>
+    <p>Solo este tab reproduce audio. Mantenlo abierto en la máquina host.</p>
+  </div>
+
+  <div class="master-top-row">
+    <button id="start-audio-btn">▶ Activar Audio</button>
+    <div class="audio-status">
+      <span class="dot" id="audio-dot"></span>
+      <span id="audio-status-text">AudioContext inactivo</span>
+    </div>
+  </div>
+
+  <div class="master-body">
+
+    <!-- Mixer con VU meters -->
+    <div class="panel mixer-panel">
+      <h3>Mixer</h3>
+      <div id="mixer-list"><span class="muted-text">Nadie conectado</span></div>
+    </div>
+
+    <!-- Now playing -->
+    <div class="panel now-playing-panel">
+      <h3>Tocando ahora</h3>
+      <div id="now-playing"><span class="muted-text">Silencio…</span></div>
+    </div>
+
+    <!-- Chat (read-only) -->
+    <div class="panel chat-panel master-chat">
+      <h3>Chat</h3>
+      <div id="master-chat-messages"></div>
+    </div>
+
+  </div>
+
+  <!-- Chord sheet editor -->
+  <div class="panel sheet-editor-wrap" style="width:100%;max-width:900px;">
+    <div class="sheet-editor-header">
+      <h3 style="margin:0">📄 Partitura</h3>
+      <span class="muted-text" style="font-size:0.72rem;">Escribe aquí — se sincroniza a todos los músicos en tiempo real</span>
+    </div>
+    <div class="sheet-editor-body">
+      <textarea id="sheet-editor" class="sheet-editor-textarea"
+        placeholder="// Nombre del tema&#10;[Am]We'll meet [F]again&#10;[C]Some sunny [G]day&#10;&#10;// Sección: Coro&#10;[C]Don't know [G]where..."></textarea>
+      <div id="sheet-preview" class="sheet-display sheet-preview-box"></div>
+    </div>
+    <div style="font-size:0.7rem;color:var(--text-muted);margin-top:0.4rem;">
+      Formato: <code>[Acorde]letra</code> &nbsp;|&nbsp; <code>// Sección</code> para títulos &nbsp;|&nbsp; línea vacía para espacio
+    </div>
+  </div>
+
+  <!-- Event log -->
+  <div class="panel" style="width:100%;max-width:900px;">
+    <h3>Log</h3>
+    <div id="master-log" style="max-height:130px;overflow-y:auto;display:flex;flex-direction:column;gap:0.15rem;"></div>
+  </div>
+
+</div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/soundfont-player/dist/soundfont-player.min.js"></script>
+<script src="/js/notes.js"></script>
+<script src="/js/master.js"></script>
+</body>
+</html>
